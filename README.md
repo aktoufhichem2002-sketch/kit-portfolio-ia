@@ -1,6 +1,12 @@
-# Monter son portfolio avec l'IA
+# Guides IA — Hichem Aktouf
 
-La notice de Hichem Aktouf : les outils, les étapes et les vrais prompts utilisés pour refaire son portfolio avec Claude, avec une capture de chaque version.
+Des guides pas à pas pour faire de vrais projets avec l'IA.
 
-- Le portfolio : https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/
-- Site statique (HTML, CSS, JavaScript), publié avec GitHub Pages.
+- Accueil : `index.html` (liste des guides)
+- Guides : `guides/<nom-du-guide>/index.html`
+- Modèles à télécharger : `modeles/`
+
+## Ajouter un guide
+
+1. Copier `guides/portfolio-ia/` vers `guides/<nouveau-guide>/` et remplacer le contenu.
+2. Dans `index.html`, copier un `<li>` de la liste des guides, en haut, et changer le titre, le texte, le lien et l'image.

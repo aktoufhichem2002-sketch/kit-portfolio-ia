@@ -3,275 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Monter son portfolio avec l'IA — la notice de Hichem Aktouf</title>
-  <meta name="description" content="Les étapes, les outils et les prompts que j'ai utilisés pour refaire mon portfolio avec Claude : 3D, mini-jeu, et un bonhomme avec ma tête." />
-  <meta property="og:title" content="Monter son portfolio avec l'IA" />
-  <meta property="og:description" content="Les étapes, les outils et les prompts, avec les captures de chaque version." />
-  <meta property="og:image" content="img/10-bonhomme.jpg" />
+  <title>Guides IA — Hichem Aktouf</title>
+  <meta name="description" content="Des guides pas à pas pour réaliser de vrais projets avec l'IA : portfolio, automatisation, outils. Par Hichem Aktouf." />
+  <meta property="og:title" content="Guides IA — Hichem Aktouf" />
+  <meta property="og:description" content="Des guides pas à pas pour réaliser de vrais projets avec l'IA." />
+  <meta property="og:image" content="assets/img/exemple-portfolio.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <a class="skip" href="#etapes">Aller aux étapes</a>
-
+  <a class="skip" href="#guides">Aller aux guides</a>
   <header class="top">
-    <a class="brand" href="#">Notice portfolio</a>
-    <nav aria-label="Sections">
-      <a href="#outils">Outils</a>
-      <a href="#etapes">Étapes</a>
-      <a href="#conseils">Conseils</a>
-      <a href="#prompts">Prompts</a>
+    <a class="brand" href="./"><img src="assets/img/tete.png" alt="" width="30" height="41" />Guides IA</a>
+    <nav aria-label="Navigation">
+      <a href="#guides" aria-current="page">Guides</a>
+      <a href="#a-propos">À propos</a>
     </nav>
   </header>
 
   <main>
-    <!-- ===== Couverture ===== -->
-    <section class="cover">
-      <div class="wrap cover-grid">
-        <div>
-          <p class="cover-by"><img src="img/tete.png" alt="" width="44" height="60" /> par Hichem Aktouf</p>
-          <h1>Monter son portfolio avec l'IA</h1>
-          <p class="lede">Mon premier portfolio m'a pris au moins un mois, alors que l'IA écrivait déjà la plus grande partie du code. Le nouveau est allé bien plus vite, parce que j'ai appris à mieux m'en servir.</p>
-          <p class="lede">Voici la notice que j'aurais aimé avoir : les outils, les étapes dans l'ordre, les vrais messages que j'ai envoyés à Claude, et une capture de chaque version.</p>
-          <div class="cover-actions">
-            <a class="btn btn-main" href="#etapes">Commencer à l'étape 0</a>
-            <a class="btn" href="https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/" target="_blank" rel="noopener">Voir le résultat</a>
-          </div>
-        </div>
-
-        <figure class="compare" id="compare">
-          <div class="compare-frame">
-            <img src="img/01-ancien.jpg" alt="Mon ancien portfolio : fond dégradé bleu, photo ronde, texte centré" />
-            <div class="compare-after" id="compareAfter">
-              <img src="img/10-bonhomme.jpg" alt="Le nouveau portfolio : un tapis roulant rond en 3D avec des cartons et un bonhomme qui a ma tête" />
-            </div>
-            <div class="compare-handle" id="compareHandle" aria-hidden="true"><span></span></div>
-          </div>
-          <label class="sr" for="compareRange">Glisser pour comparer l'ancien et le nouveau portfolio</label>
-          <input type="range" id="compareRange" min="0" max="100" value="50" />
-          <figcaption><span>Avant : 1 mois de travail</span><span>Après : cette notice</span></figcaption>
-        </figure>
-      </div>
+    <section class="home-hero wrap">
+      <h1>Faire de vrais projets avec l'IA</h1>
+      <p>Des guides pas à pas, testés sur mes propres projets. Chaque guide donne les étapes dans l'ordre, les fichiers à préparer et des prompts prêts à adapter à ton cas.</p>
     </section>
 
-    <!-- ===== Outils ===== -->
-    <section class="tools wrap" id="outils">
-      <h2>La boîte à outils</h2>
-      <p class="intro">Tout ce qu'il faut avant de commencer. Rien n'est à installer sauf le dernier, et il est facultatif.</p>
-      <ul class="parts">
+    <!--
+      Pour ajouter un guide :
+      1. crée un dossier guides/nom-du-guide/ avec son index.html (copie celui du guide portfolio) ;
+      2. copie un <li> ci-dessous, en haut de la liste, et change le titre, le texte, le lien et l'image.
+    -->
+    <section class="guides wrap" id="guides">
+      <div class="guides-head">
+        <h2>Les guides</h2>
+        <p>1 guide pour l'instant, d'autres arrivent</p>
+      </div>
+      <ul class="guide-list">
         <li>
-          <span class="part-qty">1</span>
-          <h3>Claude</h3>
-          <p>L'assistant qui écrit le code et le pousse sur GitHub. Je l'utilise dans l'application Claude, sur le web.</p>
-        </li>
-        <li>
-          <span class="part-qty">1</span>
-          <h3>Le connecteur GitHub</h3>
-          <p>Il donne à Claude l'accès à ton dépôt : il peut lire ton site, le modifier et publier. C'est ce qui évite les copier-coller.</p>
-        </li>
-        <li>
-          <span class="part-qty">1</span>
-          <h3>La skill de design</h3>
-          <p>Claude a des « skills », des fiches de méthode pour un type de travail. Celle de design pousse vers des choix de couleurs et de typo propres à ton sujet, au lieu d'un site qui ressemble à tous les autres.</p>
-        </li>
-        <li>
-          <span class="part-qty">1</span>
-          <h3>Un compte GitHub et GitHub Pages</h3>
-          <p>GitHub garde le code, GitHub Pages l'héberge gratuitement à une adresse du type <code>pseudo.github.io/nom-du-site</code>.</p>
-        </li>
-        <li>
-          <span class="part-qty">1</span>
-          <h3>Three.js</h3>
-          <p>La bibliothèque pour la 3D dans le navigateur (le tapis, les cartons, le bonhomme). Tu n'as rien à installer : elle se charge depuis internet.</p>
-        </li>
-        <li>
-          <span class="part-qty">∞</span>
-          <h3>Tes vraies matières</h3>
-          <p>Ta photo, tes logos, tes projets en .zip, une vidéo. Plus tu donnes de vrai contenu, moins le site a l'air générique.</p>
-        </li>
-        <li class="optional">
-          <span class="part-qty">0–1</span>
-          <h3>Python ou VS Code</h3>
-          <p>Facultatif, pour tester le site sur ton PC avant de le publier, avec <code>python3 -m http.server</code> ou l'extension Live Server.</p>
+          <a class="guide-card" href="guides/portfolio-ia/">
+            <div>
+              <div class="guide-meta"><span class="tag tag-new">Nouveau</span><span class="tag">Débutant</span><span class="tag">10 étapes</span><span class="tag">Gratuit</span></div>
+              <h3>Créer son portfolio avec l'IA, de zéro</h3>
+              <p>Ranger ses fichiers, décrire son profil et son design, puis faire construire et publier un portfolio unique, adapté à son domaine. Sans savoir coder, et avec la version gratuite de Claude.</p>
+              <span class="guide-go">Lire le guide</span>
+            </div>
+            <img src="assets/img/exemple-portfolio.jpg" alt="Exemple de portfolio réalisé avec ce guide : une page d'accueil en 3D avec un tapis roulant et des cartons" loading="lazy" />
+          </a>
         </li>
       </ul>
     </section>
 
-    <!-- ===== Étapes ===== -->
-    <section class="steps" id="etapes">
-      <div class="wrap steps-grid">
-        <nav class="step-index" aria-label="Étapes">
-          <p class="step-index-title">Étapes</p>
-          <ol>
-            <li><a href="#e0">Préparer GitHub</a></li>
-            <li><a href="#e1">Brancher Claude sur le dépôt</a></li>
-            <li><a href="#e2">Donner tes vraies matières</a></li>
-            <li><a href="#e3">Ajouter de l'interaction</a></li>
-            <li><a href="#e4">Mettre tes projets dedans</a></li>
-            <li><a href="#e5">Changer d'idée en grand</a></li>
-            <li><a href="#e6">Peaufiner chaque détail</a></li>
-            <li><a href="#e7">Le détail qu'on retient</a></li>
-            <li><a href="#e8">Tester, puis publier</a></li>
-          </ol>
-        </nav>
-
-        <div class="step-list">
-          <h2>Les étapes, dans l'ordre</h2>
-          <p class="intro">Chaque étape montre le message que j'ai vraiment envoyé, ce que Claude a fait, et le résultat. J'ai seulement corrigé les fautes de frappe.</p>
-
-          <article class="step" id="e0">
-            <p class="step-num">Étape 0</p>
-            <h3>Préparer GitHub</h3>
-            <p>Avant de parler à l'IA, il faut un endroit où mettre le site.</p>
-            <ol class="howto">
-              <li>Crée un compte sur GitHub si tu n'en as pas.</li>
-              <li>Crée un dépôt (bouton « New »), en public. Si tu as déjà un vieux site, mets-le dedans : Claude partira de là.</li>
-              <li>Dans le dépôt : <b>Settings → Pages</b>, choisis la branche <code>main</code> et le dossier <code>/ (root)</code>, puis enregistre.</li>
-              <li>Après une minute, ton site est en ligne à l'adresse affichée sur cette page.</li>
-            </ol>
-            <figure class="shot">
-              <img src="img/01-ancien.jpg" alt="Mon ancien portfolio, le point de départ" loading="lazy" />
-              <figcaption>Mon point de départ : l'ancien portfolio, fait à la main avec l'IA, en un mois.</figcaption>
-            </figure>
-          </article>
-
-          <article class="step" id="e1">
-            <p class="step-num">Étape 1</p>
-            <h3>Brancher Claude sur le dépôt</h3>
-            <p>Dans Claude, connecte GitHub, puis donne-lui ta demande. Mon tout premier message était très court :</p>
-            <blockquote class="prompt"><p>Using my GitHub, mets à jour mon portfolio et rends-le meilleur côté design, avec des animations 3D et plus d'interactivité.</p><button class="copy" type="button">Copier</button></blockquote>
-            <p class="did"><b>Ce que Claude a fait :</b> il a trouvé le dépôt, lu tout l'ancien site, remis le contenu à jour à partir de ce qu'il savait de moi, et proposé une idée liée à mon métier : une ligne de convoyage en 3D qu'on pilote depuis un pupitre d'usine. Il a travaillé sur une branche à part et m'a demandé avant de publier.</p>
-            <figure class="shot">
-              <img src="img/02-refonte-3d.jpg" alt="Première refonte : une ligne de convoyage 3D avec un pupitre de commande" loading="lazy" />
-              <figcaption>Version 1 : la ligne de convoyage et son pupitre (Marche/Arrêt, vitesse, compteur).</figcaption>
-            </figure>
-            <p class="tip"><b>À retenir :</b> un message court suffit pour démarrer. L'important, c'est que Claude ait accès au vrai dépôt, et qu'il sache qui tu es (ton métier, ton école) pour que le design parte de ton sujet.</p>
-          </article>
-
-          <article class="step" id="e2">
-            <p class="step-num">Étape 2</p>
-            <h3>Donner tes vraies matières</h3>
-            <p>J'ai envoyé une nouvelle photo et les logos de mes écoles, directement dans la conversation :</p>
-            <blockquote class="prompt"><p>Tu changes ma photo avec ça, tu rajoutes les logos, tu mets plus de choses qui bougent.</p><button class="copy" type="button">Copier</button></blockquote>
-            <p class="did"><b>Ce que Claude a fait :</b> photo et logos intégrés, un bras robot et une colonne lumineuse dans la scène 3D, un bandeau d'outils qui défile, des apparitions au défilement.</p>
-            <figure class="shot">
-              <img src="img/03-photo-logos.jpg" alt="La section Ce que je fais aujourd'hui avec ma photo et les logos" loading="lazy" />
-            </figure>
-            <p class="tip"><b>À retenir :</b> j'avais aussi demandé de remplacer le tapis par la mascotte de mon entreprise. Claude a refusé de dessiner un personnage de marque et a proposé autre chose. Pense aux droits d'image avant de demander un logo ou un personnage qui n'est pas à toi.</p>
-          </article>
-
-          <article class="step" id="e3">
-            <p class="step-num">Étape 3</p>
-            <h3>Ajouter de l'interaction</h3>
-            <p>Je voulais qu'on navigue autrement qu'avec un menu :</p>
-            <blockquote class="prompt"><p>Je veux que la navigation soit faite avec un personnage de jeu qui court sur une route verticale, avec des virages tout le long de la page.</p><button class="copy" type="button">Copier</button></blockquote>
-            <figure class="shot">
-              <img src="img/04-route.jpg" alt="Une route à virages sur la gauche de la page, avec un petit personnage et des panneaux" loading="lazy" />
-              <figcaption>La route avec ses panneaux. Le personnage court quand on fait défiler la page.</figcaption>
-            </figure>
-            <p class="tip"><b>À retenir :</b> décris ce que tu veux voir, pas comment le coder. « Un personnage qui court sur une route avec des virages » suffit, Claude choisit la technique.</p>
-          </article>
-
-          <article class="step" id="e4">
-            <p class="step-num">Étape 4</p>
-            <h3>Mettre tes projets dedans</h3>
-            <p>Je voulais qu'on puisse jouer à notre jeu de l'ECE et voir l'interface de notre projet MiniOS. J'ai envoyé les deux projets en .zip :</p>
-            <blockquote class="prompt"><p>Ne donne pas accès à tout le jeu, juste un échantillon. Et pour MiniOS, montre l'interface graphique, il ne faut pas tout le projet.</p><button class="copy" type="button">Copier</button></blockquote>
-            <p class="did"><b>Ce que Claude a fait :</b> il a compilé notre vrai code C en WebAssembly (le format qui tourne dans un navigateur), limité aux 3 premiers niveaux. Pour MiniOS, il a lancé le programme, enregistré les résultats et les a rejoués dans notre interface. Les fichiers sources ne sont pas publiés.</p>
-            <figure class="shot">
-              <img src="img/05-jeu.jpg" alt="Le Petit Aventurier qui tourne dans la page du portfolio" loading="lazy" />
-            </figure>
-            <p class="tip"><b>À retenir :</b> si un projet est fait en équipe, demande l'accord de tes coéquipiers avant de le mettre en ligne. Et dis clairement ce qui doit rester privé.</p>
-          </article>
-
-          <article class="step" id="e5">
-            <p class="step-num">Étape 5</p>
-            <h3>Changer d'idée en grand</h3>
-            <p>À ce moment-là, j'ai eu une meilleure idée. Avec l'IA, changer tout le concept ne coûte presque rien :</p>
-            <blockquote class="prompt"><p>La première page, c'est un tapis qui tourne. Dans le tapis, il y a des cartons : chaque carton, c'est une partie de mon portfolio. On choisit le carton qu'on veut, on rentre dedans avec une belle animation et on découvre l'univers. Et pour le jeu, je ne veux pas un carré avec un fond classique.</p><button class="copy" type="button">Copier</button></blockquote>
-            <div class="shot-pair">
-              <figure class="shot"><img src="img/06-cartons.jpg" alt="Le tapis avec des cartons étiquetés" loading="lazy" /><figcaption>Le tapis et ses cartons.</figcaption></figure>
-              <figure class="shot"><img src="img/07-plongee.jpg" alt="La caméra plonge dans un carton ouvert" loading="lazy" /><figcaption>La caméra plonge dans le carton choisi.</figcaption></figure>
-            </div>
-            <p class="tip"><b>À retenir :</b> pour un gros changement, Claude a travaillé sur une branche séparée. Le site en ligne n'a pas bougé tant que je n'avais pas validé.</p>
-          </article>
-
-          <article class="step" id="e6">
-            <p class="step-num">Étape 6</p>
-            <h3>Peaufiner chaque détail</h3>
-            <p>Ensuite, une liste de retouches dans un seul message :</p>
-            <blockquote class="prompt"><p>Plutôt un tapis rond au milieu, plus joli. Pour les cartons : Qui je suis, Parcours, Projets BUT, Projets ECE, Musique, Randonnée (ouvre la vidéo), Contact. Chaque carton customisé, avec un design différent. Petit détail : enlève le logo IUT de la page Qui je suis.</p><button class="copy" type="button">Copier</button></blockquote>
-            <div class="shot-pair">
-              <figure class="shot"><img src="img/08-tapis-rond.jpg" alt="Le tapis rond avec sept cartons de styles différents" loading="lazy" /></figure>
-              <figure class="shot"><img src="img/09-projets-ece.jpg" alt="Le carton Projets ECE ouvert, avec le jeu et MiniOS" loading="lazy" /></figure>
-            </div>
-            <p class="tip"><b>À retenir :</b> une liste précise dans un seul message marche mieux que dix messages vagues. Donne les noms exacts, l'ordre, et les petits détails.</p>
-          </article>
-
-          <article class="step" id="e7">
-            <p class="step-num">Étape 7</p>
-            <h3>Le détail qu'on retient</h3>
-            <blockquote class="prompt"><p>Je veux un bonhomme qui se balade sur la première page, avec ma tête. On le déplace avec les flèches, comme un jeu, vers un des cartons. Si on n'utilise pas les flèches, quand on choisit un carton, il va vers lui pour l'ouvrir. Par défaut, il est au-dessus de mon nom et nous regarde.</p><button class="copy" type="button">Copier</button></blockquote>
-            <p>Puis une correction :</p>
-            <blockquote class="prompt"><p>Pour ouvrir, il faut quand même valider, pas juste se mettre à côté du carton.</p><button class="copy" type="button">Copier</button></blockquote>
-            <figure class="shot">
-              <img src="img/10-bonhomme.jpg" alt="Le bonhomme avec ma tête à côté d'un carton, une bulle indique Entrée pour ouvrir" loading="lazy" />
-              <figcaption>Le bonhomme arrive près d'un carton : une bulle demande d'appuyer sur Entrée.</figcaption>
-            </figure>
-            <p class="tip"><b>À retenir :</b> teste toi-même comme un visiteur. C'est en jouant que j'ai vu que le carton s'ouvrait trop facilement.</p>
-          </article>
-
-          <article class="step" id="e8">
-            <p class="step-num">Étape 8</p>
-            <h3>Tester, puis publier</h3>
-            <ol class="howto">
-              <li>Pour tester sur ton PC sans publier : dans le dossier du site, lance <code>python3 -m http.server 8000</code> puis ouvre <code>http://localhost:8000</code>. Un double-clic sur <code>index.html</code> ne suffit pas pour la 3D et le jeu.</li>
-              <li>Quand c'est bon, demande à Claude de publier, c'est-à-dire de fusionner dans <code>main</code>.</li>
-              <li>Le site se met à jour en une à deux minutes. Si tu vois encore l'ancienne version, fais <b>Ctrl + F5</b> ou ouvre une fenêtre privée : c'est ton navigateur qui garde une vieille copie.</li>
-            </ol>
-          </article>
+    <section class="about" id="a-propos">
+      <div class="wrap about-grid">
+        <img src="assets/img/tete.png" alt="Hichem Aktouf" width="96" height="131" />
+        <div>
+          <h2>Qui écrit ces guides</h2>
+          <p>Je m'appelle Hichem Aktouf. Je suis élève ingénieur à l'ECE Lyon et alternant en supervision et automatisme industriel chez Michelin. J'apprends à me servir de l'IA sur des projets concrets, et je partage ici ce qui marche.</p>
+          <p><a class="btn" href="https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/" target="_blank" rel="noopener">Voir mon portfolio</a></p>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== Conseils ===== -->
-    <section class="advice wrap" id="conseils">
-      <h2>Ce que j'ai appris sur l'IA</h2>
-      <div class="advice-grid">
-        <div><h3>Décris le résultat, pas le code</h3><p>« Un tapis qui tourne avec des cartons » vaut mieux que « fais un canvas avec Three.js ». Tu es le client, l'IA est le développeur.</p></div>
-        <div><h3>Donne du vrai contenu</h3><p>Photo, logos, projets en .zip, vidéo. Sans ça, l'IA invente, et ça se voit.</p></div>
-        <div><h3>Une idée forte, liée à toi</h3><p>Je travaille dans l'industrie, alors mon site est une ligne de production. Ton métier ou ta passion, c'est ta meilleure idée de design.</p></div>
-        <div><h3>Dis pourquoi tu n'aimes pas</h3><p>« J'aime pas » ne donne rien. « Ça a l'air trop facile, on dirait que je n'ai rien fait » permet de corriger juste.</p></div>
-        <div><h3>Avance par petites retouches</h3><p>Une grosse idée, puis des corrections précises. Chaque retour te rapproche de ce que tu as en tête.</p></div>
-        <div><h3>Teste comme un visiteur</h3><p>Sur ton PC et sur ton téléphone. Les meilleures corrections viennent de là.</p></div>
-        <div><h3>Garde une version de secours</h3><p>Demande de travailler sur une branche et de publier seulement quand tu valides. Ton site en ligne reste propre.</p></div>
-        <div><h3>Vérifie ce qui est écrit sur toi</h3><p>L'IA peut se tromper sur une date ou un intitulé. Relis chaque phrase de ton portfolio, c'est ton nom qui est dessus.</p></div>
-      </div>
-    </section>
-
-    <!-- ===== Prompts ===== -->
-    <section class="prompts wrap" id="prompts">
-      <h2>Prompts à copier</h2>
-      <p class="intro">Remplace ce qui est entre crochets.</p>
-      <div class="prompt-cards">
-        <blockquote class="prompt"><p>Voici mon dépôt GitHub [nom du dépôt]. Je suis [ton métier / tes études]. Refais mon portfolio avec une idée de design liée à mon domaine, des animations 3D et de l'interactivité. Travaille sur une branche et montre-moi avant de publier.</p><button class="copy" type="button">Copier</button></blockquote>
-        <blockquote class="prompt"><p>La première page, c'est [ton idée : un objet, un lieu, une machine]. Chaque [élément] ouvre une partie du portfolio : [liste des sections]. Quand on en choisit un, on rentre dedans avec une animation.</p><button class="copy" type="button">Copier</button></blockquote>
-        <blockquote class="prompt"><p>Voici mon projet [nom] en .zip. Montre seulement [un échantillon / l'interface] sur le site, pas tout le code. Il est fait avec [noms des coéquipiers].</p><button class="copy" type="button">Copier</button></blockquote>
-        <blockquote class="prompt"><p>Ça ne me plaît pas parce que [raison précise]. Garde [ce qui est bien] et change [ce qui ne va pas].</p><button class="copy" type="button">Copier</button></blockquote>
-        <blockquote class="prompt"><p>Teste le site sur ordinateur et sur téléphone, montre-moi des captures, puis dis-moi comment le tester moi-même sur mon PC.</p><button class="copy" type="button">Copier</button></blockquote>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p>Fait par Hichem Aktouf, élève ingénieur à l'ECE Lyon et alternant chez Michelin, avec Claude.</p>
-      <p><a href="https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/" target="_blank" rel="noopener">Mon portfolio</a> <a href="https://www.linkedin.com/in/hichem-aktouf-6b9915239/" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p>Guides IA, par Hichem Aktouf.</p>
+      <p><a href="https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/" target="_blank" rel="noopener">Portfolio</a><a href="https://www.linkedin.com/in/hichem-aktouf-6b9915239/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
   </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>

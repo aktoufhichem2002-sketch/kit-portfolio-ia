@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Créer son portfolio avec l'IA, de zéro — Guides IA</title>
+  <meta name="description" content="Guide pas à pas : préparer ses fichiers, décrire son profil et son design, puis faire construire et publier son portfolio avec Claude, gratuitement." />
+  <meta property="og:title" content="Créer son portfolio avec l'IA, de zéro" />
+  <meta property="og:description" content="10 étapes, des modèles à télécharger et des prompts prêts à adapter." />
+  <meta property="og:image" content="../../assets/img/exemple-portfolio.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+</head>
+<body>
+  <a class="skip" href="#e0">Aller à la première étape</a>
+  <header class="top">
+    <a class="brand" href="../../"><img src="../../assets/img/tete.png" alt="" width="30" height="41" />Guides IA</a>
+    <nav aria-label="Navigation">
+      <a href="../../#guides">Guides</a>
+      <a href="#modeles">Modèles</a>
+      <a href="#prompts">Prompts</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="g-hero">
+      <div class="wrap">
+        <p class="crumb"><a href="../../">Guides</a> / Portfolio</p>
+        <h1>Créer son portfolio avec l'IA, de zéro</h1>
+        <p class="lede">Tu n'as pas besoin de savoir coder ni d'avoir déjà un site. Ce guide t'apprend à préparer ce que l'IA doit savoir sur toi, puis à lui faire construire un portfolio qui te ressemble : ton parcours, ton domaine, ton design.</p>
+        <ul class="g-facts">
+          <li><b>10 étapes</b>de la création du compte à la mise en ligne</li>
+          <li><b>0 €</b>GitHub, GitHub Pages et Claude en version gratuite</li>
+          <li><b>2 modèles</b>fiche profil et brief design, à remplir</li>
+        </ul>
+        <div class="g-actions">
+          <a class="btn btn-main" href="#e0">Commencer</a>
+          <a class="btn" href="#modeles">Télécharger les modèles</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="g-body">
+      <div class="wrap g-grid">
+        <nav class="toc" aria-label="Étapes du guide">
+          <p>Étapes</p>
+          <ol>
+            <li><a href="#e0">Ce qu'il te faut</a></li>
+            <li><a href="#e1">Créer le dépôt GitHub</a></li>
+            <li><a href="#e2">Ranger tes fichiers</a></li>
+            <li><a href="#e3">Remplir ta fiche profil</a></li>
+            <li><a href="#e4">Écrire ton brief design</a></li>
+            <li><a href="#e5">Connecter le dépôt à Claude</a></li>
+            <li><a href="#e6">Lancer la création</a></li>
+            <li><a href="#e7">Relire et corriger</a></li>
+            <li><a href="#e8">Ajouter de l'interactivité</a></li>
+            <li><a href="#e9">Tester, publier, mettre à jour</a></li>
+          </ol>
+        </nav>
+
+        <div>
+          <!-- 0 -->
+          <article class="step" id="e0">
+            <p class="step-num">Étape 0</p>
+            <h2>Ce qu'il te faut</h2>
+            <ul class="checklist">
+              <li><b>Un compte GitHub</b> (gratuit) : il garde les fichiers de ton site et l'héberge avec GitHub Pages.</li>
+              <li><b>Un compte Claude</b> : la version gratuite suffit. Elle peut lire ton dépôt GitHub grâce à l'intégration GitHub.</li>
+              <li><b>Tes fichiers</b> : photo, CV, logos de tes écoles et entreprises, images et vidéos de tes projets.</li>
+              <li><b>1 à 2 heures</b> pour préparer, puis quelques sessions de retouches.</li>
+            </ul>
+            <div class="note"><p><b>Le principe du guide :</b> on met tout dans le dépôt GitHub, bien rangé et bien nommé : tes infos, tes souhaits de design, tes fichiers. Claude lit le dépôt et utilise tout directement. Pas besoin de renvoyer tes fichiers à chaque conversation.</p></div>
+          </article>
+
+          <!-- 1 -->
+          <article class="step" id="e1">
+            <p class="step-num">Étape 1</p>
+            <h2>Créer le dépôt GitHub</h2>
+            <ol>
+              <li>Sur GitHub, clique sur <b>New</b> (nouveau dépôt).</li>
+              <li>Nomme-le simplement, par exemple <code>portfolio</code>. Choisis <b>Public</b> et coche « Add a README file ».</li>
+              <li>Clique sur <b>Create repository</b>.</li>
+              <li>Dans le dépôt : <b>Settings → Pages</b>. Sous « Branch », choisis <code>main</code> et <code>/ (root)</code>, puis <b>Save</b>.</li>
+            </ol>
+            <p>Ton site sera en ligne à l'adresse <code>https://ton-pseudo.github.io/portfolio/</code>. Pour l'instant il est vide, c'est normal.</p>
+          </article>
+
+          <!-- 2 -->
+          <article class="step" id="e2">
+            <p class="step-num">Étape 2</p>
+            <h2>Ranger tes fichiers</h2>
+            <p>C'est l'étape qui fait la différence. Un fichier bien nommé, l'IA sait où l'utiliser sans que tu l'expliques. Un fichier nommé <code>IMG_4521.jpg</code>, elle ne sait pas ce qu'il montre.</p>
+            <h3>L'arborescence</h3>
+<div class="tree">portfolio/
+├── profil.md                 <span class="c">← toutes tes infos (étape 3)</span>
+├── brief-design.md           <span class="c">← le style que tu veux (étape 4)</span>
+└── assets/
+    ├── photos/
+    │   ├── photo-profil.jpg
+    │   └── photo-profil-sans-fond.png
+    ├── logos/
+    │   ├── logo-universite-lyon.png
+    │   └── logo-entreprise-durand.png
+    ├── documents/
+    │   └── cv-prenom-nom.pdf
+    ├── projets/
+    │   └── robot-suiveur-de-ligne/
+    │       ├── photo-1.jpg
+    │       ├── schema-electrique.png
+    │       ├── rapport.pdf
+    │       └── video-demo.mp4
+    └── videos/
+        └── video-presentation.mp4</div>
+            <h3>Les règles de nommage</h3>
+            <table class="rules">
+              <thead><tr><th>Règle</th><th>Oui</th><th>Non</th></tr></thead>
+              <tbody>
+                <tr><td>Minuscules et tirets</td><td><code>photo-profil.jpg</code></td><td><code>Photo Profil.JPG</code></td></tr>
+                <tr><td>Pas d'accent ni d'espace</td><td><code>logo-ecole.png</code></td><td><code>logo école.png</code></td></tr>
+                <tr><td>Le nom dit ce que montre le fichier</td><td><code>schema-electrique.png</code></td><td><code>IMG_4521.png</code></td></tr>
+                <tr><td>Un dossier par projet</td><td><code>projets/robot-suiveur/</code></td><td>tout en vrac</td></tr>
+              </tbody>
+            </table>
+            <h3>Envoyer les fichiers sur GitHub</h3>
+            <ol>
+              <li>Prépare l'arborescence sur ton ordinateur. Le <a href="#modeles">dossier de départ</a> est déjà prêt.</li>
+              <li>Dans ton dépôt : <b>Add file → Upload files</b>, puis glisse tes dossiers dans la page.</li>
+              <li>Clique sur <b>Commit changes</b>.</li>
+            </ol>
+            <div class="tip"><p><b>Poids des fichiers :</b> depuis le navigateur, GitHub limite chaque fichier à 25 Mo. Compresse tes vidéos et réduis tes photos (1 600 px de large suffisent). Ton site chargera aussi plus vite.</p></div>
+          </article>
+
+          <!-- 3 -->
+          <article class="step" id="e3">
+            <p class="step-num">Étape 3</p>
+            <h2>Remplir ta fiche profil</h2>
+            <p>Le fichier <code>profil.md</code> contient tout ce que l'IA a le droit de dire sur toi : identité, formation, expériences, projets, compétences, contact. Le modèle est organisé en sections, il suffit de remplir.</p>
+            <ul>
+              <li><b>Des faits, pas des slogans :</b> dates, noms d'entreprises, outils, chiffres. « Réduit le temps de réglage de 20 % » vaut mieux que « passionné et motivé ».</li>
+              <li><b>Pour chaque projet :</b> le contexte, ton rôle, le problème, ce que tu as fait, le résultat, et le chemin de ses fichiers.</li>
+              <li><b>La section « Consignes pour l'IA » :</b> la langue, le ton, ce qu'il ne faut jamais afficher (adresse, données d'une entreprise, code d'un projet de groupe…).</li>
+            </ul>
+            <div class="note"><p><b>Pourquoi c'est si important :</b> une IA qui manque d'informations en invente. Avec une fiche complète, et la consigne de n'utiliser qu'elle, tu évites les dates fausses et les compétences que tu n'as pas.</p></div>
+          </article>
+
+          <!-- 4 -->
+          <article class="step" id="e4">
+            <p class="step-num">Étape 4</p>
+            <h2>Écrire ton brief design</h2>
+            <p>Sans consigne, l'IA produit le même site pour tout le monde. Le fichier <code>brief-design.md</code> lui dit à quoi le tien doit ressembler. Pas besoin d'être designer, il suffit de répondre aux questions.</p>
+            <h3>Trouver ton idée forte</h3>
+            <p>Les portfolios qu'on retient partent d'une image tirée du domaine de la personne :</p>
+            <ul>
+              <li>automatisme ou logistique : une ligne de production, des cartons qu'on ouvre ;</li>
+              <li>architecture : une maquette qu'on parcourt étage par étage ;</li>
+              <li>finance : un tableau de bord, chaque indicateur ouvre une partie du parcours ;</li>
+              <li>cuisine : un menu, chaque plat est une section ;</li>
+              <li>santé : un dossier avec des onglets.</li>
+            </ul>
+            <p>Pas d'idée ? Écris « propose-moi trois idées liées à mon domaine » dans le brief : Claude te les proposera avant de coder.</p>
+          </article>
+
+          <!-- 5 -->
+          <article class="step" id="e5">
+            <p class="step-num">Étape 5</p>
+            <h2>Connecter le dépôt à Claude</h2>
+            <ol>
+              <li>Dans Claude, ouvre une nouvelle conversation.</li>
+              <li>Clique sur le bouton <b>+</b> en bas à gauche de la zone de message, puis sur <b>Add from GitHub</b>.</li>
+              <li>La première fois, Claude te demande de connecter ton compte GitHub : accepte.</li>
+              <li>Choisis ton dépôt <code>portfolio</code>.</li>
+            </ol>
+            <div class="tip"><p><b>Astuce :</b> crée un <b>projet</b> dans Claude et ajoute-y ton dépôt. Toutes les conversations de ce projet auront accès à tes fichiers, sans avoir à les reconnecter.</p></div>
+          </article>
+
+          <!-- 6 -->
+          <article class="step" id="e6">
+            <p class="step-num">Étape 6</p>
+            <h2>Lancer la création</h2>
+            <p>Envoie le prompt principal. Il donne un rôle à Claude, lui dit où trouver les informations, et fixe les règles.</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>Prompt principal</span><button class="copy" type="button">Copier</button></div>
+<pre>Tu es développeur front-end et designer web.
+
+Contexte : le dépôt GitHub <span class="ph">[nom-du-dépôt]</span> contient :
+- profil.md : toutes les informations sur moi ;
+- brief-design.md : la direction visuelle que je souhaite ;
+- assets/ : mes photos, logos, documents, projets et vidéos, nommés selon leur contenu.
+
+Objectif : créer mon portfolio, un site statique (HTML, CSS, JavaScript) publié avec GitHub Pages.
+
+Règles :
+1. N'invente aucune information. Utilise uniquement profil.md. S'il manque quelque chose, pose-moi la question.
+2. Utilise les fichiers de assets/ avec leurs chemins exacts.
+3. Suis brief-design.md : le design doit venir de mon domaine, pas d'un modèle générique.
+4. Le site doit être lisible sur téléphone et accessible (contrastes, textes alternatifs, navigation au clavier).
+5. Organise le code : index.html, un dossier css/ et un dossier js/.
+
+Avant de coder, propose-moi 2 ou 3 directions de design en quelques lignes chacune, et attends mon choix.</pre>
+            </div>
+            <p>Claude te propose des directions. Choisis-en une, ou mélange-les, puis il écrit le site. Il reste à mettre les fichiers dans ton dépôt :</p>
+            <div class="paths">
+              <div>
+                <h3>Avec la version gratuite</h3>
+                <ol>
+                  <li>Demande : « Donne-moi chaque fichier en entier, avec son chemin exact. »</li>
+                  <li>Sur GitHub : <b>Add file → Create new file</b>, écris le chemin (par exemple <code>css/style.css</code>), colle le contenu, puis <b>Commit changes</b>.</li>
+                  <li>Pour modifier un fichier existant : ouvre-le, clique sur le crayon, remplace le contenu, puis <b>Commit changes</b>.</li>
+                </ol>
+              </div>
+              <div>
+                <h3>Si Claude peut écrire dans ton dépôt</h3>
+                <ol>
+                  <li>Certains abonnements et outils (comme Claude Code) permettent à Claude de modifier le dépôt lui-même.</li>
+                  <li>Demande-lui de travailler sur une <b>branche</b> à part, pas sur <code>main</code>.</li>
+                  <li>Teste, puis demande-lui de fusionner la branche quand tout te va.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="step" id="e7">
+            <p class="step-num">Étape 7</p>
+            <h2>Relire et corriger</h2>
+            <p>La première version n'est jamais la bonne, et c'est normal. La qualité de tes retours fait la qualité du site. Un retour utile dit <b>quoi</b>, <b>pourquoi</b> et <b>ce que tu attends</b>.</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>Retours sur une version</span><button class="copy" type="button">Copier</button></div>
+<pre>Retours sur la version actuelle.
+
+À garder : <span class="ph">[ce qui te plaît]</span>
+
+À changer, par ordre de priorité :
+1. <span class="ph">[élément]</span> : <span class="ph">[ce qui ne va pas, et pourquoi]</span>. Attendu : <span class="ph">[résultat souhaité]</span>.
+2. <span class="ph">[élément]</span> : <span class="ph">[problème]</span>. Attendu : <span class="ph">[résultat]</span>.
+
+Ne modifie rien d'autre. Donne-moi uniquement les fichiers modifiés.</pre>
+            </div>
+            <div class="prompt">
+              <div class="prompt-head"><span>Vérifier les informations</span><button class="copy" type="button">Copier</button></div>
+<pre>Relis tout le texte affiché sur le site et compare-le avec profil.md.
+Liste chaque phrase qui ne correspond pas, ou qui n'existe pas dans profil.md, et propose la correction.</pre>
+            </div>
+            <div class="tip"><p><b>Évite :</b> « c'est nul », « j'aime pas », « fais mieux ». L'IA ne peut pas deviner ce qui te gêne. « Le titre est trop gros sur téléphone, il passe sur trois lignes » se corrige en une fois.</p></div>
+          </article>
+
+          <!-- 8 -->
+          <article class="step" id="e8">
+            <p class="step-num">Étape 8</p>
+            <h2>Ajouter de l'interactivité <span class="muted">(facultatif)</span></h2>
+            <p>Une fois le contenu en place, un élément interactif lié à ton domaine rend le portfolio mémorable : une scène 3D, un petit jeu, un objet qu'on manipule. Une bonne idée suffit, ne charge pas toutes les pages.</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>Ajouter un élément interactif</span><button class="copy" type="button">Copier</button></div>
+<pre>Ajoute sur la page d'accueil <span class="ph">[ton idée : une scène 3D avec Three.js, un mini-jeu, un objet à manipuler]</span>, en lien avec <span class="ph">[ton domaine]</span>.
+
+Contraintes :
+- le contenu reste accessible sans cet élément (liens, clavier, lecteur d'écran) ;
+- si l'utilisateur a réduit les animations dans son système, l'élément reste immobile ;
+- sur téléphone, il s'affiche correctement et reste fluide ;
+- le site reste léger.</pre>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="step" id="e9">
+            <p class="step-num">Étape 9</p>
+            <h2>Tester, publier, mettre à jour</h2>
+            <h3>Avant de partager le lien</h3>
+            <ul class="checklist">
+              <li>Ouvre le site sur ordinateur <b>et</b> sur téléphone.</li>
+              <li>Clique sur chaque lien et chaque bouton, et télécharge ton CV.</li>
+              <li>Relis chaque phrase : c'est ton nom qui est dessus.</li>
+              <li>Vérifie que rien de confidentiel n'apparaît (données d'entreprise, projets de groupe sans l'accord des autres).</li>
+            </ul>
+            <div class="tip"><p><b>Tu vois encore l'ancienne version ?</b> GitHub Pages met une à deux minutes à se mettre à jour, et ton navigateur garde parfois une vieille copie. Fais <b>Ctrl + F5</b> ou ouvre le lien dans une fenêtre privée.</p></div>
+            <h3>Faire vivre ton portfolio</h3>
+            <p>Nouveau stage, nouveau projet ? Mets à jour <code>profil.md</code>, ajoute les fichiers dans <code>assets/</code>, puis :</p>
+            <div class="prompt">
+              <div class="prompt-head"><span>Mise à jour</span><button class="copy" type="button">Copier</button></div>
+<pre>J'ai mis à jour profil.md (section <span class="ph">[nom de la section]</span>) et ajouté <span class="ph">[chemins des nouveaux fichiers]</span>.
+Mets le site à jour en conséquence, sans changer le design. Donne-moi uniquement les fichiers modifiés.</pre>
+            </div>
+          </article>
+
+          <!-- Modèles -->
+          <section class="step" id="modeles">
+            <h2>Modèles à télécharger</h2>
+            <p>Le dossier de départ contient déjà la bonne arborescence, les deux modèles et un mode d'emploi dans chaque dossier.</p>
+            <div class="dl">
+              <a href="../../modeles/dossier-de-depart.zip" download>Dossier de départ <small>.zip, à décompresser puis remplir</small></a>
+              <a href="../../modeles/profil.md" download>profil.md <small>fiche profil seule</small></a>
+              <a href="../../modeles/brief-design.md" download>brief-design.md <small>brief design seul</small></a>
+            </div>
+          </section>
+
+          <!-- Prompts -->
+          <section class="step" id="prompts">
+            <h2>Tous les prompts</h2>
+            <p>Les prompts de ce guide, dans l'ordre : le <a href="#e6">prompt principal</a>, les <a href="#e7">retours et la vérification</a>, l'<a href="#e8">élément interactif</a> et la <a href="#e9">mise à jour</a>. Remplace ce qui est en jaune entre crochets.</p>
+          </section>
+
+          <!-- Exemple -->
+          <section class="step" id="exemple">
+            <h2>Un exemple</h2>
+            <div class="example">
+              <img src="../../assets/img/exemple-portfolio.jpg" alt="Portfolio de Hichem Aktouf : un tapis roulant en 3D avec des cartons, et un personnage qu'on déplace aux flèches" loading="lazy" />
+              <div>
+                <p>Mon portfolio, construit avec cette méthode. Je travaille dans l'industrie, alors l'idée forte est une ligne de production : chaque carton sur le tapis ouvre une partie du parcours.</p>
+                <a class="btn" href="https://aktoufhichem2002-sketch.github.io/PortfolioHichemAktouf/" target="_blank" rel="noopener">Voir le portfolio</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Guides IA, par Hichem Aktouf.</p>
+      <p><a href="../../">Tous les guides</a><a href="https://www.linkedin.com/in/hichem-aktouf-6b9915239/" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </footer>
+  <script src="../../assets/guide.js"></script>
+</body>
+</html>
